@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passage — Sakima Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1613; --panel:#101D19; --card:#132420; --card-hi:#17302A;
+  --line:#1E332D; --line-hi:#2C473F;
+  --ink:#E7EFE9; --head:#F6FBF7; --sub:#7C948A; --faint:#4E635B;
+  --aqua:#43D9BE; --aqua-hi:#5FEFD4; --aqua-deep:#2AA98F;
+  --sand:#E5CE9C; --sand-deep:#C9A55C;
+  --r:2px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Albert Sans',system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+::selection{background:var(--aqua-deep);color:#06110E}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+
+/* ── Topbar ─────────────────────────────── */
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.top{max-width:1280px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:22px}
+.mark{font-family:'Young Serif',serif;font-size:23px;color:var(--head);letter-spacing:.2px;display:flex;align-items:baseline;gap:9px}
+.mark svg{transform:translateY(2px)}
+.mark .beta{font-family:'Spline Sans Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--aqua);border:1px solid var(--line-hi);padding:2px 6px;border-radius:var(--r);transform:translateY(-8px)}
+.agency{margin-left:auto;text-align:right}
+.agency .name{font-family:'Spline Sans Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--head)}
+.agency .role{font-size:11px;color:var(--sub);margin-top:1px}
+.brandkit{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 12px;border-radius:var(--r);cursor:pointer;background:transparent;color:var(--sub);font-size:12px;transition:border-color 120ms}
+.brandkit:hover{border-color:var(--line-hi);color:var(--ink)}
+.brandkit .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#D96C4A 50%,#1F4E79 50%)}
+
+/* ── Layout ─────────────────────────────── */
+.shell{max-width:1280px;margin:0 auto;padding:26px 28px 120px;display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+@media(max-width:900px){.shell{grid-template-columns:1fr}}
+
+/* ── Vendor rail ────────────────────────── */
+.rail-label{font-family:'Spline Sans Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);margin-bottom:12px}
+.vrow{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid transparent;border-radius:var(--r);cursor:pointer;user-select:none;transition:background 100ms}
+.vrow:hover{background:var(--card)}
+.vrow.on{background:var(--card);border-color:var(--line)}
+.vrow input{accent-color:var(--aqua);width:14px;height:14px;flex:none}
+.vname{font-size:13px;color:var(--ink);line-height:1.3}
+.vloc{font-size:10.5px;color:var(--sub)}
+.vn{margin-left:auto;font-family:'Spline Sans Mono',monospace;font-size:10px;color:var(--faint)}
+.rail-note{margin-top:18px;padding:12px;border:1px dashed var(--line-hi);border-radius:var(--r);font-size:11.5px;color:var(--sub);line-height:1.5}
+.rail-note b{color:var(--sand);font-weight:600}
+
+/* ── Search ─────────────────────────────── */
+.lede{color:var(--sub);font-size:14px;max-width:560px;margin-bottom:20px}
+.searchrow{display:flex;border:1px solid var(--line);background:var(--card);border-radius:var(--r)}
+.searchrow:focus-within{border-color:var(--aqua-deep)}
+#q{flex:1;background:transparent;border:0;outline:none;color:var(--ink);font-size:17px;padding:15px 18px;font-family:inherit}
+#q::placeholder{color:var(--faint)}
+#go{background:var(--aqua);color:#06110E;border:0;cursor:pointer;font-family:'Spline Sans Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:0 26px;border-radius:0 var(--r) var(--r) 0;transition:background 120ms}
+#go:hover{background:var(--aqua-hi)}
+.chips{margin:12px 0 26px;display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--sub)}
+.chips button{background:none;border:0;padding:0;font:inherit;color:var(--sub);cursor:pointer;border-bottom:1px dotted var(--line-hi)}
+.chips button:hover{color:var(--aqua);border-bottom-color:var(--aqua)}
+
+/* ── Results ────────────────────────────── */
+.clip-group{margin-bottom:26px}
+.clip-head{font-family:'Spline Sans Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--head);padding-bottom:6px;border-bottom:1px solid var(--aqua-deep);margin-bottom:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.clip-head .vend{font-family:'Albert Sans',sans-serif;font-weight:500;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sand-deep)}
+.clip-head .loc{font-family:'Albert Sans',sans-serif;font-weight:400;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.clip-head .n{margin-left:auto;font-weight:400;font-size:11px;color:var(--sub)}
+.shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:720px){.shot-grid{grid-template-columns:1fr 1fr}}
+.shot-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--card);transition:border-color 120ms;position:relative}
+.shot-card:hover{border-color:var(--line-hi)}
+.shot-card.sel{border-color:var(--aqua);box-shadow:inset 0 0 0 2px var(--aqua)}
+.shot-card.sel::after{content:'✓';position:absolute;top:6px;right:6px;width:20px;height:20px;line-height:20px;text-align:center;background:var(--aqua);color:#06110E;border-radius:50%;font-size:12px;font-weight:700}
+.thumb{width:100%;aspect-ratio:16/9;display:block;background:#0E1B17}
+.thumb svg{width:100%;height:100%;display:block}
+.shot-body{padding:8px 10px}
+.shot-tc{font-family:'Spline Sans Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--aqua-deep)}
+.shot-subj{font-size:12px;color:var(--ink);line-height:1.35;margin-top:2px}
+.shot-score{font-size:10px;color:var(--faint);margin-top:3px}
+.empty{font-size:13px;color:var(--sub);font-style:italic;padding:30px 0}
+
+/* ── Selection bar ──────────────────────── */
+.selbar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line-hi);transform:translateY(100%);transition:transform 180ms ease;z-index:40}
+.selbar.on{transform:translateY(0)}
+.selbar-in{max-width:1280px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sel-n{font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua)}
+.sel-thumbs{display:flex;gap:5px}
+.sel-thumbs .mini{width:42px;height:26px;border-radius:2px;overflow:hidden;border:1px solid var(--line-hi)}
+.sel-thumbs .mini svg{width:100%;height:100%;display:block}
+.btn{padding:11px 20px;background:var(--aqua);color:#06110E;border:none;border-radius:var(--r);font-family:'Spline Sans Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background 120ms}
+.btn:hover{background:var(--aqua-hi)}
+.btn.ghost{background:transparent;color:var(--sub);border:1px solid var(--line-hi)}
+.btn.ghost:hover{color:var(--ink);background:var(--card)}
+.selbar .btn{margin-left:auto}
+
+/* ── Make panel ─────────────────────────── */
+.scrim{position:fixed;inset:0;background:rgba(4,10,8,.6);opacity:0;pointer-events:none;transition:opacity 180ms;z-index:50}
+.scrim.on{opacity:1;pointer-events:auto}
+.make{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--panel);border-left:1px solid var(--line-hi);transform:translateX(100%);transition:transform 200ms ease;z-index:60;overflow-y:auto}
+.make.on{transform:translateX(0)}
+.make-in{padding:26px 28px 40px}
+.make h2{font-family:'Young Serif',serif;font-size:21px;font-weight:400;color:var(--head);margin-bottom:4px}
+.make .sub{font-size:13px;color:var(--sub);margin-bottom:22px}
+.close{position:absolute;top:18px;right:20px;background:none;border:0;color:var(--sub);font-size:20px;cursor:pointer;line-height:1}
+.close:hover{color:var(--ink)}
+.opt-label{font-family:'Spline Sans Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua);margin:20px 0 10px}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.out{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:12px 13px;cursor:pointer;transition:border-color 120ms;text-align:left;color:var(--ink)}
+.out:hover{border-color:var(--line-hi)}
+.out.on{border-color:var(--aqua);box-shadow:inset 0 0 0 1px var(--aqua)}
+.out .t{font-size:13px;font-weight:600;color:var(--head)}
+.out .d{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.4}
+.kit{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:11px 13px;font-size:12.5px;color:var(--ink)}
+.kit .sw{display:flex;gap:4px}
+.kit .sw i{width:14px;height:14px;border-radius:3px;display:block}
+.kit small{margin-left:auto;color:var(--faint);font-size:10.5px}
+.notes textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);color:var(--ink);font-family:inherit;font-size:13px;padding:11px 13px;min-height:64px;resize:vertical;outline:none}
+.notes textarea:focus{border-color:var(--aqua-deep)}
+.notes textarea::placeholder{color:var(--faint)}
+.make .btn{width:100%;margin-top:22px;padding:14px}
+.working{display:none;margin-top:22px;font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--sub)}
+.working.on{display:block}
+.bar{height:2px;background:var(--line);margin-top:10px;overflow:hidden;border-radius:1px}
+.bar i{display:block;height:100%;width:30%;background:var(--aqua);animation:slide 1.1s linear infinite}
+@keyframes slide{from{transform:translateX(-120%)}to{transform:translateX(430%)}}
+@media(prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}.selbar,.make,.scrim{transition:none}}
+
+/* ── Preview ────────────────────────────── */
+.preview{display:none;margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+.preview.on{display:block}
+.pv-title{font-family:'Spline Sans Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-bottom:14px}
+.phone{width:222px;margin:0 auto;background:#000;border-radius:22px;padding:8px;border:1px solid var(--line-hi)}
+.phone .scr{border-radius:15px;overflow:hidden;aspect-ratio:9/16;position:relative;background:#0E1B17}
+.phone .scr svg{width:100%;height:100%;display:block}
+.phone .cap{position:absolute;left:10px;right:10px;bottom:12px;color:#fff;font-size:9.5px;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.phone .cap b{display:block;font-size:10px;margin-bottom:2px}
+.reel-dots{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:3px}
+.reel-dots i{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:1px}
+.reel-dots i.on{background:#fff}
+.sq{max-width:300px;margin:0 auto;border:1px solid var(--line-hi);border-radius:var(--r);overflow:hidden;background:#fff}
+.sq .img{aspect-ratio:1/1;background:#0E1B17}
+.sq .img svg{width:100%;height:100%;display:block}
+.sq .txt{padding:11px 13px;color:#1A2620;font-size:11.5px;line-height:1.5}
+.sq .txt b{display:block;font-size:11px;color:#0F2B24;margin-bottom:3px;font-weight:700}
+.mail{border:1px solid var(--line-hi);border-radius:var(--r);background:var(--card);overflow:hidden}
+.mail .mh{padding:12px 15px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--sub)}
+.mail .mh b{color:var(--ink);font-weight:600}
+.mail .mb{padding:15px;font-size:12.5px;line-height:1.65;color:var(--ink)}
+.mail .att{margin-top:12px;display:flex;align-items:center;gap:10px;border:1px solid var(--line-hi);border-radius:var(--r);padding:9px 11px;background:var(--card-hi)}
+.mail .att .mini{width:56px;height:34px;border-radius:2px;overflow:hidden;flex:none}
+.mail .att .mini svg{width:100%;height:100%;display:block}
+.mail .att .fn{font-family:'Spline Sans Mono',monospace;font-size:10.5px;color:var(--aqua)}
+.mail .att .fs{font-size:10px;color:var(--faint)}
+.trip{border:1px solid var(--line-hi);border-radius:var(--r);overflow:hidden;background:#FBFAF6}
+.trip .hero{aspect-ratio:21/9;background:#0E1B17;position:relative}
+.trip .hero svg{width:100%;height:100%;display:block}
+.trip .hero .h-t{position:absolute;left:14px;bottom:12px;color:#fff;font-family:'Young Serif',serif;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.trip .body{padding:12px 15px;color:#26332D;font-size:11.5px;line-height:1.55}
+.trip .body .pr{font-family:'Spline Sans Mono',monospace;font-size:11px;color:#0FA98E;font-weight:600;margin-top:6px}
+.pv-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pv-actions .btn{width:auto;margin-top:0;padding:10px 16px}
+.pv-note{font-size:11px;color:var(--faint);margin-top:12px;line-height:1.5}
+footer{max-width:1280px;margin:0 auto;padding:26px 28px;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line)}
+footer b{color:var(--sub);font-weight:500}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="mark">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 12 C4 7 7 7 10 10 C13 13 16 13 19 8" stroke="#43D9BE" stroke-width="2" stroke-linecap="round"/><circle cx="17.5" cy="3.5" r="2.5" fill="#E5CE9C"/></svg>
+      Passage <span class="beta">MOCK</span>
+    </div>
+    <button class="brandkit" id="kit-btn"><span class="dot"></span> Brand kit · Sakima</button>
+    <div class="agency">
+      <div class="name">Sakima Travel</div>
+      <div class="role">Agency workspace · Hội An</div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <aside>
+    <div class="rail-label">Vendor libraries</div>
+    <div id="vendor-list"></div>
+    <div class="rail-note"><b>Approved footage only.</b> Vendors control what's in their set. Pull anything here into your own marketing — it's licensed for exactly that.</div>
+  </aside>
+
+  <main>
+    <p class="lede">Describe the shot you need. Every vendor clip is split into shots and described, so search finds what's on screen — then Passage turns your picks into finished, branded marketing.</p>
+
+    <div class="searchrow">
+      <input type="text" id="q" placeholder="e.g. sunset over the karsts from the top deck" autocomplete="off">
+      <button id="go">Search</button>
+    </div>
+    <div class="chips">
+      <span>Try:</span>
+      <button data-q="lantern">lantern-lit street at night</button>
+      <button data-q="kayak">kayak entering the cave mouth</button>
+      <button data-q="pool">the pool at golden hour</button>
+      <button data-q="arriving">feels like arriving somewhere</button>
+    </div>
+
+    <div id="results"></div>
+  </main>
+</div>
+
+<div class="selbar" id="selbar">
+  <div class="selbar-in">
+    <span class="sel-n" id="seln">0 shots selected</span>
+    <div class="sel-thumbs" id="selthumbs"></div>
+    <button class="btn" id="make-open">Make something →</button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="make" id="make" aria-label="Make marketing from selected shots">
+  <div class="make-in">
+    <button class="close" id="make-close" aria-label="Close">×</button>
+    <h2>Make something</h2>
+    <p class="sub"><span id="make-count">0</span> shots selected · output carries Sakima's logo, colors and voice automatically.</p>
+
+    <div class="opt-label">Output</div>
+    <div class="outs" id="outs">
+      <button class="out on" data-out="reel"><span class="t">Instagram Reel</span><span class="d">9:16 cut, captioned, music-ready</span></button>
+      <button class="out" data-out="post"><span class="t">Facebook post</span><span class="d">1:1 image or clip + copy</span></button>
+      <button class="out" data-out="trip"><span class="t">Trip page</span><span class="d">Landing section for this product</span></button>
+      <button class="out" data-out="reply"><span class="t">Inquiry reply</span><span class="d">Email draft with cut attached</span></button>
+    </div>
+
+    <div class="opt-label">Brand kit</div>
+    <div class="kit">
+      <span class="sw"><i style="background:#D96C4A"></i><i style="background:#1F4E79"></i><i style="background:#F0E8D8"></i></span>
+      Sakima Travel — warm, personal, en/vi
+      <small>editable</small>
+    </div>
+
+    <div class="opt-label">Anything specific?</div>
+    <div class="notes"><textarea id="notes" placeholder="e.g. pushing the October departure — mention small groups, max 8 guests"></textarea></div>
+
+    <button class="btn" id="generate">Generate</button>
+
+    <div class="working" id="working">
+      <span id="working-msg">Reading your picks…</span>
+      <div class="bar"><i></i></div>
+    </div>
+
+    <div class="preview" id="preview">
+      <div class="pv-title" id="pv-title">Reel preview</div>
+      <div id="pv-body"></div>
+      <div class="pv-actions">
+        <button class="btn">Download</button>
+        <button class="btn ghost">Edit copy</button>
+        <button class="btn ghost">Regenerate</button>
+      </div>
+      <p class="pv-note">Mock output — in the real product this is assembled from your selected shots on the box, exactly like a Bridge cut, then captioned in your brand voice.</p>
+    </div>
+  </div>
+</aside>
+
+<footer><b>Passage</b> · vendor footage → agency marketing · a Sakima Travel × VDO venture — interface mock, no live data</footer>
+
+<script>
+/* ── Generative mock thumbnails ─────────────────────────
+   Each scene is a tiny travel-poster miniature drawn in
+   the palette, standing in for a real video frame.      */
+const P={sky1:'#0E2B33',sky2:'#134A4A',sun:'#E5CE9C',water:'#1E6E64',water2:'#43D9BE',land:'#0B1F1A',warm:'#D96C4A',lant:'#F0B45C'};
+function svgWrap(inner,vb){return '<svg viewBox="0 0 '+(vb||'160 90')+'" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img">'+inner+'</svg>';}
+const SCENES={
+  karst:()=>svgWrap('<rect width="160" height="90" fill="'+P.sky1+'"/><circle cx="118" cy="26" r="12" fill="'+P.sun+'"/><path d="M-5 62 L18 30 L36 62 Z" fill="'+P.land+'"/><path d="M28 62 L52 20 L74 62 Z" fill="#0F2A22"/><path d="M66 62 L88 34 L108 62 Z" fill="'+P.land+'"/><path d="M100 62 L126 40 L150 62 Z" fill="#0F2A22"/><rect y="62" width="160" height="28" fill="'+P.water+'"/><path d="M0 68 Q20 66 40 68 T80 68 T120 68 T160 68" stroke="'+P.water2+'" stroke-width="1.4" fill="none" opacity=".7"/><path d="M62 70 l14 -5 l14 5 l-14 3 Z" fill="'+P.sand+'" opacity="0"/><path d="M70 74 h22 l-4 5 h-14 Z" fill="#1A120C"/><rect x="79" y="66" width="2" height="9" fill="#1A120C"/><path d="M81 66 l9 7 h-9 Z" fill="'+P.warm+'"/>'),
+  deck:()=>svgWrap('<rect width="160" height="90" fill="#12303A"/><circle cx="42" cy="24" r="14" fill="'+P.sun+'" opacity=".95"/><rect y="46" width="160" height="44" fill="'+P.water+'"/><path d="M0 52 Q25 49 50 52 T100 52 T160 52" stroke="'+P.water2+'" stroke-width="1.5" fill="none" opacity=".65"/><path d="M0 90 L160 90 L160 72 L96 60 L0 78 Z" fill="#241A12"/><path d="M0 84 L160 70" stroke="'+P.sand+'" stroke-width="1" opacity=".5"/><circle cx="128" cy="52" r="3" fill="'+P.lant+'"/><rect x="127" y="42" width="2" height="8" fill="#3A2C1C"/>'),
+  lantern:()=>svgWrap('<rect width="160" height="90" fill="#120E1E"/><path d="M0 90 V44 h34 v46 Z" fill="#1D1630"/><path d="M126 90 V38 h34 v52 Z" fill="#1D1630"/><rect x="8" y="52" width="9" height="12" fill="#2E2348"/><rect x="140" y="48" width="9" height="12" fill="#2E2348"/><g><circle cx="52" cy="26" r="6" fill="'+P.lant+'"/><circle cx="76" cy="20" r="7" fill="'+P.warm+'"/><circle cx="102" cy="27" r="6" fill="#E86A8A"/><circle cx="64" cy="38" r="4.5" fill="'+P.lant+'"/><circle cx="90" cy="40" r="4.5" fill="'+P.water2+'"/></g><path d="M40 90 Q80 74 120 90" fill="#241B38"/><rect x="70" y="64" width="4" height="16" fill="#0B0716"/><circle cx="72" cy="60" r="5" fill="#F5DCA8" opacity=".9"/>'),
+  pool:()=>svgWrap('<rect width="160" height="90" fill="#173A3C"/><circle cx="130" cy="20" r="10" fill="'+P.sun+'"/><rect x="0" y="34" width="160" height="8" fill="#0F2A24"/><rect x="14" y="16" width="30" height="18" fill="#0F2A24"/><rect x="18" y="20" width="6" height="6" fill="'+P.lant+'" opacity=".8"/><rect x="30" y="20" width="6" height="6" fill="'+P.lant+'" opacity=".5"/><rect y="42" width="160" height="48" fill="'+P.water2+'" opacity=".9"/><path d="M0 52 Q20 50 40 52 T80 52 T120 52 T160 52 M0 66 Q20 64 40 66 T80 66 T120 66 T160 66" stroke="#BDF5E8" stroke-width="1.2" fill="none" opacity=".8"/><path d="M96 42 l4 22 M100 42 l4 22" stroke="#0E4A40" stroke-width="1.4"/><path d="M120 34 l4 -12 l4 12" stroke="#0B3B33" stroke-width="2" fill="none"/><path d="M116 22 h16" stroke="#0B3B33" stroke-width="2"/><path d="M112 22 a12 6 0 0 1 24 0" fill="'+P.warm+'"/>'),
+  cave:()=>svgWrap('<rect width="160" height="90" fill="#04100D"/><path d="M0 0 H160 V90 H0 Z M20 8 Q80 -6 140 8 Q158 40 140 76 Q80 96 20 76 Q4 40 20 8" fill="#0A241E" fill-rule="evenodd"/><path d="M20 8 Q80 -6 140 8 Q158 40 140 76 Q80 96 20 76 Q4 40 20 8" fill="'+P.sky2+'"/><circle cx="88" cy="30" r="9" fill="'+P.sun+'" opacity=".9"/><rect x="20" y="60" width="120" height="16" fill="'+P.water+'"/><path d="M64 66 l16 -4 l16 4 l-16 4 Z" fill="#12100C" opacity="0"/><path d="M70 68 h20 l-3 4 h-14 Z" fill="#170F09"/><path d="M64 70 h6 M92 70 h6" stroke="'+P.sand+'" stroke-width="1.4"/>'),
+  market:()=>svgWrap('<rect width="160" height="90" fill="#1A1410"/><path d="M0 26 L40 12 L80 26 Z" fill="'+P.warm+'"/><path d="M80 26 L120 12 L160 26 Z" fill="'+P.water2+'"/><rect x="10" y="40" width="34" height="12" fill="#2C2118"/><rect x="60" y="40" width="34" height="12" fill="#2C2118"/><rect x="112" y="40" width="34" height="12" fill="#2C2118"/><circle cx="18" cy="38" r="3.4" fill="'+P.lant+'"/><circle cx="27" cy="38" r="3.4" fill="'+P.warm+'"/><circle cx="68" cy="38" r="3.4" fill="#7AC46A"/><circle cx="78" cy="38" r="3.4" fill="'+P.lant+'"/><circle cx="120" cy="38" r="3.4" fill="#E86A8A"/><rect y="52" width="160" height="38" fill="#120D09"/><path d="M40 90 Q46 66 54 90 M100 90 Q108 62 118 90" fill="#241A12"/><circle cx="49" cy="62" r="5" fill="#3A2C1C"/><path d="M38 58 a11 5 0 0 1 22 0" fill="'+P.sand+'"/>'),
+  terrace:()=>svgWrap('<rect width="160" height="90" fill="#12332C"/><path d="M0 90 Q80 80 160 88 V90 H0 Z" fill="#0C241E"/><path d="M0 78 Q80 66 160 76" stroke="#2AA98F" stroke-width="7" fill="none"/><path d="M0 64 Q80 52 160 62" stroke="#1E7E6C" stroke-width="7" fill="none"/><path d="M0 50 Q80 40 160 48" stroke="#2AA98F" stroke-width="6" fill="none"/><path d="M0 38 Q80 30 160 36" stroke="#1E7E6C" stroke-width="5" fill="none"/><path d="M0 28 Q80 22 160 27" stroke="#2AA98F" stroke-width="4" fill="none"/><circle cx="26" cy="12" r="8" fill="'+P.sun+'" opacity=".9"/><path d="M118 46 l3 -9 l3 9" stroke="#0B1F1A" stroke-width="2" fill="none"/><path d="M114 37 a7 4 0 0 1 14 0" fill="'+P.warm+'"/>'),
+  beach:()=>svgWrap('<rect width="160" height="90" fill="'+P.sky2+'"/><circle cx="34" cy="22" r="11" fill="'+P.sun+'"/><rect y="44" width="160" height="26" fill="'+P.water2+'" opacity=".85"/><path d="M0 50 Q20 48 40 50 T80 50 T120 50 T160 50" stroke="#CFF8ED" stroke-width="1.3" fill="none" opacity=".8"/><path d="M0 90 V66 Q80 58 160 68 V90 Z" fill="'+P.sand+'"/><path d="M120 64 q2 -18 -6 -26 M120 64 q-2 -18 6 -26 M120 64 q0 -18 0 -28" stroke="#0F4A3C" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="118" y="62" width="4" height="14" fill="#3A2C1C"/><path d="M30 74 h14 l-2 4 h-10 Z" fill="'+P.warm+'"/>'),
+};
+/* ── Mock library ──────────────────────── */
+const VENDORS=[
+  {id:'SWC',name:'Saltwater Cruises',loc:'Hạ Long',n:126},
+  {id:'KKE',name:'Karst & Cave Expeditions',loc:'Phong Nha',n:88},
+  {id:'CSR',name:'Cham Sands Resort',loc:'Cam Ranh',n:104},
+  {id:'HHS',name:'Highland House',loc:'Sa Pa',n:61},
+  {id:'MSB',name:'Mekong Slow Boats',loc:'Cần Thơ',n:73},
+  {id:'SAK',name:'Sakima uploads',loc:'your own footage',n:212},
+];
+const LIB=[
+  {clip:'Sunset Deck Cruise',vendor:'SWC',city:'Hạ Long',shots:[
+    {sc:'deck',tc:'0:04–0:12',subj:'Guests on the top deck, sun low over the water',score:96,kw:'sunset deck cruise golden arriving boat karst'},
+    {sc:'karst',tc:'0:31–0:39',subj:'Limestone karsts passing at golden hour, junk sail in frame',score:93,kw:'sunset karst cruise golden boat sail arriving'},
+    {sc:'deck',tc:'1:02–1:08',subj:'Lantern lit on the rail as the light goes down',score:81,kw:'lantern deck evening cruise'}]},
+  {clip:'Cave Kayak Entry',vendor:'KKE',city:'Phong Nha',shots:[
+    {sc:'cave',tc:'0:00–0:07',subj:'Kayak entering the cave mouth, shaft of light on the water',score:97,kw:'kayak cave adventure water light arriving'},
+    {sc:'cave',tc:'0:22–0:28',subj:'Paddles up, cave ceiling opening overhead',score:88,kw:'kayak cave paddle adventure'},
+    {sc:'terrace',tc:'1:14–1:21',subj:'Valley view on the hike out, rice terraces below',score:74,kw:'terrace valley hike green'}]},
+  {clip:'Pool Golden Hour',vendor:'CSR',city:'Cam Ranh',shots:[
+    {sc:'pool',tc:'0:09–0:16',subj:'Infinity pool at golden hour, guest swimming toward the edge',score:95,kw:'pool golden resort swim luxury'},
+    {sc:'beach',tc:'0:40–0:47',subj:'Beachfront from the pool deck, palms and umbrellas',score:90,kw:'beach pool resort palm sand golden'},
+    {sc:'pool',tc:'1:20–1:26',subj:'Evening service by the pool, lanterns coming on',score:79,kw:'pool evening lantern resort'}]},
+  {clip:'Old Town At Night',vendor:'SAK',city:'Hội An',shots:[
+    {sc:'lantern',tc:'0:03–0:11',subj:'Lantern-lit street at night, foot traffic between the shophouses',score:98,kw:'lantern street night hoi an walking arriving'},
+    {sc:'market',tc:'0:29–0:35',subj:'Night market stalls, produce under the lantern lines',score:87,kw:'market night lantern food street'},
+    {sc:'lantern',tc:'0:58–1:05',subj:'Single lantern seller, warm light on the river side',score:83,kw:'lantern seller river night'}]},
+  {clip:'Delta Morning Run',vendor:'MSB',city:'Cần Thơ',shots:[
+    {sc:'market',tc:'0:12–0:20',subj:'Floating market from the bow, fruit boats alongside',score:92,kw:'market boat river morning mekong floating'},
+    {sc:'deck',tc:'0:44–0:51',subj:'Slow boat wake at first light, banks in silhouette',score:85,kw:'boat river morning golden arriving'},
+    {sc:'beach',tc:'1:30–1:36',subj:'Tying up at the sandbar stop, guests stepping off',score:72,kw:'beach boat sand arriving'}]},
+];
+/* ── Vendor rail ───────────────────────── */
+const vOn=new Set(VENDORS.map(v=>v.id));
+const vList=document.getElementById('vendor-list');
+VENDORS.forEach(v=>{
+  const row=document.createElement('label');row.className='vrow on';
+  row.innerHTML='<input type="checkbox" checked><span><span class="vname">'+v.name+'</span><br><span class="vloc">'+v.loc+'</span></span><span class="vn">'+v.n+'</span>';
+  row.querySelector('input').addEventListener('change',e=>{
+    e.target.checked?vOn.add(v.id):vOn.delete(v.id);
+    row.classList.toggle('on',e.target.checked);
+    render(lastQ);
+  });
+  vList.appendChild(row);
+});
+/* ── Search & results ──────────────────── */
+const sel=new Map(); let lastQ='';
+function render(q){
+  lastQ=q;
+  const box=document.getElementById('results');
+  const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+  let groups=LIB.filter(g=>vOn.has(g.vendor)).map(g=>{
+    const shots=g.shots.map(s=>{
+      let hit=terms.length?terms.filter(t=>s.kw.includes(t)).length:1;
+      return {...s,hit};
+    }).filter(s=>s.hit>0);
+    return {...g,shots};
+  }).filter(g=>g.shots.length);
+  if(terms.length) groups.sort((a,b)=>Math.max(...b.shots.map(s=>s.score))-Math.max(...a.shots.map(s=>s.score)));
+  box.innerHTML='';
+  if(!groups.length){box.innerHTML='<div class="empty">No matches in the selected vendor libraries — try broader words, or switch more vendors on.</div>';return;}
+  groups.forEach(g=>{
+    const vend=VENDORS.find(v=>v.id===g.vendor);
+    const grp=document.createElement('div');grp.className='clip-group';
+    grp.innerHTML='<div class="clip-head"><span>'+g.clip+'</span><span class="vend">'+vend.name+'</span><span class="loc">'+g.city+'</span><span class="n">'+g.shots.length+' shots</span></div>';
+    const grid=document.createElement('div');grid.className='shot-grid';
+    g.shots.forEach((s,i)=>{
+      const key=g.clip+':'+i;
+      const card=document.createElement('div');card.className='shot-card'+(sel.has(key)?' sel':'');
+      card.innerHTML='<div class="thumb">'+SCENES[s.sc]()+'</div><div class="shot-body"><div class="shot-tc">'+s.tc+'</div><div class="shot-subj">'+s.subj+'</div><div class="shot-score">'+s.score+'% match</div></div>';
+      card.addEventListener('click',()=>{
+        if(sel.has(key)){sel.delete(key);card.classList.remove('sel');}
+        else{sel.set(key,{sc:s.sc,subj:s.subj,clip:g.clip,vendor:vend.name});card.classList.add('sel');}
+        selbar();
+      });
+      grid.appendChild(card);
+    });
+    grp.appendChild(grid);box.appendChild(grp);
+  });
+}
+function selbar(){
+  const n=sel.size;
+  document.getElementById('seln').textContent=n+' shot'+(n===1?'':'s')+' selected';
+  document.getElementById('make-count').textContent=n;
+  const t=document.getElementById('selthumbs');t.innerHTML='';
+  Array.from(sel.values()).slice(0,6).forEach(s=>{const m=document.createElement('span');m.className='mini';m.innerHTML=SCENES[s.sc]();t.appendChild(m);});
+  document.getElementById('selbar').classList.toggle('on',n>0);
+}
+document.getElementById('go').addEventListener('click',()=>render(document.getElementById('q').value.trim()));
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')render(e.target.value.trim());});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.getElementById('q').value=b.textContent;render(b.dataset.q);}));
+/* ── Make panel ────────────────────────── */
+let out='reel';
+const make=document.getElementById('make'),scrim=document.getElementById('scrim');
+function openMake(){make.classList.add('on');scrim.classList.add('on');}
+function closeMake(){make.classList.remove('on');scrim.classList.remove('on');}
+document.getElementById('make-open').addEventListener('click',openMake);
+document.getElementById('make-close').addEventListener('click',closeMake);
+scrim.addEventListener('click',closeMake);
+document.querySelectorAll('.out').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.out').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');out=b.dataset.out;
+  document.getElementById('preview').classList.remove('on');
+}));
+const MSGS=['Reading your picks…','Cutting to length on the box…','Writing copy in Sakima\u2019s voice…','Applying the brand kit…'];
+document.getElementById('generate').addEventListener('click',()=>{
+  const w=document.getElementById('working'),pv=document.getElementById('preview');
+  pv.classList.remove('on');w.classList.add('on');
+  let i=0;document.getElementById('working-msg').textContent=MSGS[0];
+  const tick=setInterval(()=>{i++;if(i<MSGS.length)document.getElementById('working-msg').textContent=MSGS[i];},650);
+  setTimeout(()=>{clearInterval(tick);w.classList.remove('on');buildPreview();pv.classList.add('on');},2700);
+});
+function firstScenes(n){const arr=Array.from(sel.values());const d=[{sc:'karst'},{sc:'lantern'},{sc:'pool'}];return (arr.length?arr:d).slice(0,n);}
+function buildPreview(){
+  const body=document.getElementById('pv-body'),title=document.getElementById('pv-title');
+  const picks=firstScenes(3);
+  if(out==='reel'){
+    title.textContent='Reel preview · 0:22 · 9:16';
+    body.innerHTML='<div class="phone"><div class="scr"><div class="reel-dots">'+picks.map((_,i)=>'<i class="'+(i===0?'on':'')+'"></i>').join('')+'</div>'
+      +'<div id="reel-frame">'+SCENES[picks[0].sc]()+'</div>'
+      +'<div class="cap"><b>Hạ Long, but slowly. 🌅</b>Two days on the water with a crew that knows every cove — October departures now open. Link in bio → @sakimatravel</div></div></div>';
+    let f=0;const frame=document.getElementById('reel-frame');
+    const dots=body.querySelectorAll('.reel-dots i');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const cyc=setInterval(()=>{if(!document.body.contains(frame)){clearInterval(cyc);return;}f=(f+1)%picks.length;frame.innerHTML=SCENES[picks[f].sc]();dots.forEach((d,i)=>d.classList.toggle('on',i===f));},1400);
+    }
+  }else if(out==='post'){
+    title.textContent='Facebook post · 1:1';
+    body.innerHTML='<div class="sq"><div class="img">'+SCENES[picks[0].sc]()+'</div><div class="txt"><b>Sakima Travel</b>'
+      +'The cave you paddle into, not past. Our Phong Nha overnight pairs the kayak entry with a night at Highland House — small groups, max 8. Departures every Friday through November. DM us or comment "PHONG NHA" and we\u2019ll send the itinerary. 🛶</div></div>';
+  }else if(out==='trip'){
+    title.textContent='Trip page hero · sakimatravel.com';
+    body.innerHTML='<div class="trip"><div class="hero">'+SCENES[picks[0].sc]()+'<div class="h-t">Hạ Long, Slowly — 2 Days on the Water</div></div>'
+      +'<div class="body">Board at noon, drop the phone in the cabin, and let the karsts do the work. Sunset on the top deck, kayaking before breakfast, and a crew Sakima has sailed with for nine years.<div class="pr">FROM $189 / GUEST · OCT–MAR</div></div></div>';
+  }else{
+    title.textContent='Inquiry reply · draft';
+    body.innerHTML='<div class="mail"><div class="mh"><b>To:</b> linh.tran@gmail.com · <b>Re:</b> Honeymoon ideas, late October</div>'
+      +'<div class="mb">Hi Linh — congratulations! For late October I\u2019d start you with two nights on the water in Hạ Long: sunset from the top deck, kayaking into the grottoes before the day boats arrive. I\u2019ve attached a short cut of exactly what that looks like, shot on the boat you\u2019d be on.<br><br>If that feels right, I\u2019ll hold a cabin while we plan the rest. — Thomas'
+      +'<div class="att"><span class="mini">'+SCENES[picks[0].sc]()+'</span><span><span class="fn">halong_sunset_cut.mp4</span><br><span class="fs">0:22 · made from 3 shots · Saltwater Cruises library</span></span></div></div></div>';
+  }
+}
+/* boot: show full library */
+render('');
+</script>
+</body>
+</html>

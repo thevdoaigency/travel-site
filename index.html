@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passage — big-agency marketing for small travel agencies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF2EE; --paper-2:#E3EBE5; --card:#F8FBF8;
+  --ink:#0F2B24; --sub:#5D7168; --faint:#93A59B;
+  --aqua:#0FA98E; --aqua-deep:#0B7A67; --aqua-ink:#06423A;
+  --sand:#C9A55C; --sand-deep:#A98338;
+  --night:#0B1613; --night-line:#1E332D; --night-ink:#E7EFE9; --night-sub:#7C948A; --night-aqua:#43D9BE;
+  --line:#CBD8CF; --r:3px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Albert Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--aqua);color:#fff}
+h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;line-height:1.15}
+a{color:var(--aqua-deep)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.eyebrow{font-family:'Spline Sans Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua-deep)}
+.btn{display:inline-block;padding:13px 24px;background:var(--ink);color:var(--paper);border:none;border-radius:var(--r);font-family:'Spline Sans Mono',monospace;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background 130ms}
+.btn:hover{background:var(--aqua-ink)}
+.btn.aq{background:var(--aqua)}
+.btn.aq:hover{background:var(--aqua-deep)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+
+/* ── Nav ─────────────────────────── */
+nav{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:30}
+.nav-in{max-width:1120px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:26px}
+.mark{font-family:'Young Serif',serif;font-size:22px;color:var(--ink);display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.mark svg{transform:translateY(2px)}
+.nav-links{margin-left:auto;display:flex;gap:24px;align-items:center;font-size:14px}
+.nav-links a{color:var(--sub);text-decoration:none}
+.nav-links a:hover{color:var(--ink)}
+.nav-links .btn{padding:9px 16px;font-size:11px}
+@media(max-width:720px){.nav-links a:not(.btn){display:none}}
+
+/* ── Hero ────────────────────────── */
+.hero{padding:72px 0 84px;background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin:16px 0 20px;letter-spacing:-.2px}
+.hero h1 em{font-style:normal;color:var(--aqua-deep)}
+.hero p.sub{font-size:18px;color:var(--sub);max-width:480px;margin-bottom:30px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-small{margin-top:18px;font-size:12.5px;color:var(--faint)}
+
+/* demo card */
+.demo{background:var(--night);border-radius:8px;padding:18px 18px 20px;box-shadow:0 24px 60px -24px rgba(15,43,36,.45);border:1px solid var(--night-line)}
+.demo-bar{display:flex;gap:6px;margin-bottom:14px}
+.demo-bar i{width:9px;height:9px;border-radius:50%;background:var(--night-line);display:block}
+.demo-search{display:flex;border:1px solid var(--night-line);background:#132420;border-radius:3px;overflow:hidden}
+.demo-q{flex:1;padding:12px 14px;font-size:14px;color:var(--night-ink);font-family:'Albert Sans',sans-serif;min-height:44px;display:flex;align-items:center}
+.demo-q .cursor{display:inline-block;width:1px;height:16px;background:var(--night-aqua);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.demo-go{background:var(--night-aqua);color:#06110E;border:0;font-family:'Spline Sans Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:0 18px}
+.demo-shots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.demo-shot{border:1px solid var(--night-line);border-radius:3px;overflow:hidden;background:#132420;opacity:0;transform:translateY(6px);transition:opacity 300ms,transform 300ms,border-color 200ms,box-shadow 200ms}
+.demo-shot.in{opacity:1;transform:none}
+.demo-shot.pick{border-color:var(--night-aqua);box-shadow:inset 0 0 0 1.5px var(--night-aqua)}
+.demo-shot svg{width:100%;aspect-ratio:16/10;display:block}
+.demo-shot .l{padding:6px 8px;font-size:9.5px;color:var(--night-sub);line-height:1.35}
+.demo-out{margin-top:12px;display:flex;gap:12px;align-items:center;opacity:0;transform:translateY(6px);transition:opacity 350ms,transform 350ms}
+.demo-out.in{opacity:1;transform:none}
+.demo-phone{width:74px;flex:none;background:#000;border-radius:10px;padding:3px;border:1px solid var(--night-line)}
+.demo-phone .scr{border-radius:7px;overflow:hidden;aspect-ratio:9/16;background:#0E1B17}
+.demo-phone svg{width:100%;height:100%;display:block}
+.demo-copy{font-size:11.5px;color:var(--night-sub);line-height:1.55}
+.demo-copy b{color:var(--night-ink);display:block;font-size:12px;margin-bottom:3px}
+.demo-copy .tag{display:inline-block;margin-top:7px;font-family:'Spline Sans Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--night-aqua);border:1px solid var(--night-line);padding:3px 7px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.demo-shot,.demo-out{opacity:1;transform:none;transition:none}.demo-q .cursor{animation:none}}
+
+/* ── Sections ────────────────────── */
+section{padding:76px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px);margin:14px 0 14px}
+.sec-head p{color:var(--sub);font-size:16.5px}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{border-top:2px solid var(--aqua);padding-top:18px}
+.step .n{font-family:'Spline Sans Mono',monospace;font-size:12px;font-weight:600;color:var(--aqua-deep);letter-spacing:.1em}
+.step h3{font-size:19px;margin:8px 0 8px}
+.step p{font-size:14.5px;color:var(--sub)}
+.step p b{color:var(--ink);font-weight:600}
+
+/* outputs */
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:880px){.outs{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.outs{grid-template-columns:1fr}}
+.out{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.alt .out{background:#fff}
+.out .pic{aspect-ratio:16/9;background:var(--night)}
+.out .pic svg{width:100%;height:100%;display:block}
+.out .tx{padding:14px 16px}
+.out .tx b{font-size:15px;display:block;margin-bottom:3px}
+.out .tx span{font-size:13px;color:var(--sub);line-height:1.45;display:block}
+
+/* two-sided */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:820px){.sides{grid-template-columns:1fr}}
+.side{border-radius:8px;padding:32px 30px}
+.side.agency{background:var(--ink);color:var(--paper)}
+.side.agency .eyebrow{color:var(--night-aqua)}
+.side.agency p{color:#B9CCC2}
+.side.vendor{background:#fff;border:1px solid var(--line)}
+.side h3{font-size:23px;margin:12px 0 12px}
+.side p{color:var(--sub);font-size:15px;margin-bottom:16px}
+.side ul{list-style:none}
+.side li{font-size:14.5px;padding:9px 0 9px 26px;position:relative;border-top:1px solid rgba(140,160,150,.25)}
+.side li::before{content:'→';position:absolute;left:0;color:var(--aqua);font-weight:700}
+.side.agency li{color:#DCE8E1}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-items:start}
+@media(max-width:820px){.plans{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 26px}
+.plan.hot{border-color:var(--aqua);box-shadow:0 16px 40px -20px rgba(11,122,103,.35);position:relative}
+.plan.hot::before{content:'MOST AGENCIES';position:absolute;top:-11px;left:24px;background:var(--aqua);color:#fff;font-family:'Spline Sans Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.14em;padding:4px 10px;border-radius:2px}
+.plan .pn{font-family:'Spline Sans Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.plan .pr{font-family:'Young Serif',serif;font-size:38px;margin:10px 0 2px}
+.plan .pr small{font-family:'Albert Sans',sans-serif;font-size:13px;color:var(--faint)}
+.plan .pd{font-size:13px;color:var(--sub);margin-bottom:18px}
+.plan ul{list-style:none;margin-bottom:22px}
+.plan li{font-size:13.5px;padding:7px 0 7px 22px;position:relative;border-top:1px solid var(--paper-2)}
+.plan li::before{content:'✓';position:absolute;left:0;color:var(--aqua-deep);font-weight:700}
+.plan .btn{width:100%;text-align:center}
+.price-note{margin-top:22px;font-size:12.5px;color:var(--faint);max-width:560px}
+
+/* faq */
+.faq{max-width:720px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq summary{font-size:16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::after{content:'+';color:var(--aqua-deep);font-weight:400;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq details p{margin-top:10px;color:var(--sub);font-size:14.5px;max-width:620px}
+
+/* footer / cta */
+.cta{background:var(--night);color:var(--night-ink)}
+.cta .eyebrow{color:var(--night-aqua)}
+.cta h2{font-size:clamp(26px,3.4vw,38px);margin:14px 0 16px;color:#F6FBF7}
+.cta p{color:var(--night-sub);max-width:520px;margin-bottom:28px}
+footer{background:var(--night);border-top:1px solid var(--night-line);color:var(--night-sub);font-size:12.5px}
+.foot-in{max-width:1120px;margin:0 auto;padding:26px 28px;display:flex;gap:20px;flex-wrap:wrap;align-items:baseline}
+.foot-in b{color:var(--night-ink);font-weight:500}
+.foot-in span:last-child{margin-left:auto}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="mark" href="#">
+      <svg width="21" height="15" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 12 C4 7 7 7 10 10 C13 13 16 13 19 8" stroke="#0FA98E" stroke-width="2" stroke-linecap="round"/><circle cx="17.5" cy="3.5" r="2.5" fill="#C9A55C"/></svg>
+      Passage
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#make">What you make</a>
+      <a href="#vendors">For vendors</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn aq" href="#cta">Book a demo</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">For travel agencies of one to ten people</span>
+      <h1>Marketing like an agency <em>ten times your size.</em></h1>
+      <p class="sub">Passage turns the footage your vendors already have into your reels, posts, trip pages and inquiry replies — branded as you, ready before lunch.</p>
+      <div class="hero-ctas">
+        <a class="btn aq" href="app.html">See it with your vendors&#39; footage</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <p class="hero-small">No content team. No editing software. No stock footage of the wrong beach.</p>
+    </div>
+
+    <div class="demo" aria-label="Product demo: a search becomes a finished reel">
+      <div class="demo-bar"><i></i><i></i><i></i></div>
+      <div class="demo-search">
+        <div class="demo-q"><span id="dq"></span><span class="cursor"></span></div>
+        <button class="demo-go" tabindex="-1">Search</button>
+      </div>
+      <div class="demo-shots" id="dshots"></div>
+      <div class="demo-out" id="dout">
+        <div class="demo-phone"><div class="scr" id="dphone"></div></div>
+        <div class="demo-copy">
+          <b>Reel ready · 0:22</b>
+          Cut from 3 vendor shots, captioned in your voice, sized for Instagram.
+          <span class="tag">Your logo · your colors · your handle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps, and the first one isn't yours.</h2>
+      <p>The order matters: the content exists before you ever open the app. That's the whole trick.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01 — VENDORS SUPPLY</span>
+        <h3>Approved footage comes in</h3>
+        <p>The cruise lines, resorts and operators you already sell contribute their approved photo and video sets. <b>They want you marketing their product</b> — now their best material is in your hands, licensed for it.</p>
+      </div>
+      <div class="step">
+        <span class="n">02 — YOU DESCRIBE</span>
+        <h3>Search what's on screen</h3>
+        <p>Every clip is split into shots and described by AI. Type <b>"sunset from the top deck"</b> and get that exact moment — not a filename, not a folder dig, not a WhatsApp to the vendor.</p>
+      </div>
+      <div class="step">
+        <span class="n">03 — PASSAGE MAKES</span>
+        <h3>Finished, branded marketing</h3>
+        <p>Pick shots, pick a format, and get the <b>finished piece</b> — cut, captioned, in your colors and your voice. Post it, send it, or put it on your site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="make">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What you make</span>
+      <h2>Everything a marketing hire would do on Monday.</h2>
+      <p>One library, five outputs. All of them from footage of the actual product you're selling.</p>
+    </div>
+    <div class="outs" id="outgrid"></div>
+  </div>
+</section>
+
+<section id="vendors">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Two sides, one incentive</span>
+      <h2>Agencies sell more. Vendors get sold more.</h2>
+      <p>Passage only works because both sides want the same thing: the product in front of more travelers, looking the way it actually looks.</p>
+    </div>
+    <div class="sides">
+      <div class="side agency">
+        <span class="eyebrow">For agencies</span>
+        <h3>Stop making content. Start publishing it.</h3>
+        <p>You know the trips. You know the clients. What you don't have is a film crew and a designer — until every vendor's library is yours to publish from.</p>
+        <ul>
+          <li>Real footage of the boats, rooms and routes you sell</li>
+          <li>Reels, posts and pages in your brand, not the vendor's</li>
+          <li>Reply to inquiries with a cut of the actual trip attached</li>
+        </ul>
+      </div>
+      <div class="side vendor" >
+        <span class="eyebrow">For vendors</span>
+        <h3>Your best footage, in every reseller's feed.</h3>
+        <p>You shot that drone reel to sell cabins. Right now three agencies have it buried in a drive. Put it in Passage and every agency selling you markets with it — on your terms.</p>
+        <ul>
+          <li>You choose the approved set; update or pull it anytime</li>
+          <li>Every use is on-brand — no cropped logos, no 2019 photos</li>
+          <li>Contributing is free. Being marketable is the point.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Priced like software, not like a retainer.</h2>
+      <p>Less than one boosted post a week. A lot less than a freelancer.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="pn">Solo</div>
+        <div class="pr">$29<small> /month</small></div>
+        <div class="pd">One seat. For independent advisors.</div>
+        <ul>
+          <li>Full vendor library access</li>
+          <li>30 generated pieces / month</li>
+          <li>1 brand kit</li>
+          <li>Reels, posts &amp; inquiry replies</li>
+        </ul>
+        <a class="btn ghost" href="#cta">Start with Solo</a>
+      </div>
+      <div class="plan hot">
+        <div class="pn">Agency</div>
+        <div class="pr">$59<small> /month</small></div>
+        <div class="pd">Up to five seats. For teams like yours.</div>
+        <ul>
+          <li>Everything in Solo</li>
+          <li>Unlimited generated pieces</li>
+          <li>Trip pages &amp; proposals</li>
+          <li>Upload your own footage</li>
+          <li>Priority render queue</li>
+        </ul>
+        <a class="btn aq" href="#cta">Start with Agency</a>
+      </div>
+      <div class="plan">
+        <div class="pn">Vendor</div>
+        <div class="pr">Free<small> to contribute</small></div>
+        <div class="pd">For operators, resorts &amp; cruise lines.</div>
+        <ul>
+          <li>Host your approved media set</li>
+          <li>Control &amp; revoke anytime</li>
+          <li>See where your product is published</li>
+          <li>Featured placement available</li>
+        </ul>
+        <a class="btn ghost" href="#cta">List your footage</a>
+      </div>
+    </div>
+    <p class="price-note">Placeholder pricing for this mock — set against what a small agency actually spends today, not against enterprise travel software.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Fair questions</span>
+      <h2>The things you'd ask over coffee.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Am I allowed to use the vendors' footage?</summary>
+        <p>Yes — that's the point of the platform. Vendors contribute an approved set specifically licensed for their resellers' marketing. If a vendor pulls an asset, it leaves the library and your future pieces; nothing you've already published is affected.</p>
+      </details>
+      <details>
+        <summary>Will my posts look like everyone else's?</summary>
+        <p>The footage may be shared; the output isn't. Your brand kit — logo, colors, voice, languages — shapes every caption and every cut, and your own uploaded footage mixes in on the Agency plan. Two agencies selling the same cruise still sound like two different agencies.</p>
+      </details>
+      <details>
+        <summary>Do you generate leads too?</summary>
+        <p>Not yet, honestly. Passage makes you dramatically better at marketing to the audience you have and the inquiries you get. If demand generation comes later, it'll be built on what this proves first.</p>
+      </details>
+      <details>
+        <summary>What do I need to run it?</summary>
+        <p>A browser. Footage lives in the cloud, cuts are rendered for you, and everything downloads as a normal MP4 or publishes straight to your channels. No editing software, ever.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <span class="eyebrow">Founding agencies</span>
+    <h2>Bring one vendor. Leave with a month of marketing.</h2>
+    <p>We're onboarding a small group of founding agencies in Vietnam. Send us one vendor relationship and we'll load their footage, build your brand kit, and hand you your next month of content — before you pay anything.</p>
+    <a class="btn aq" href="app.html">Try the app mock</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <b>Passage</b>
+    <span>vendor footage → agency marketing</span>
+    <span>a Sakima Travel × VDO venture · site mock, all names &amp; prices placeholder</span>
+  </div>
+</footer>
+
+<script>
+/* ── shared miniature scenes (subset of the app's) ── */
+const P={sun:'#E5CE9C',water:'#1E6E64',water2:'#43D9BE',land:'#0B1F1A',warm:'#D96C4A',lant:'#F0B45C'};
+function W(inner){return '<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img">'+inner+'</svg>';}
+const SC={
+  karst:W('<rect width="160" height="90" fill="#0E2B33"/><circle cx="118" cy="26" r="12" fill="'+P.sun+'"/><path d="M-5 62 L18 30 L36 62 Z" fill="'+P.land+'"/><path d="M28 62 L52 20 L74 62 Z" fill="#0F2A22"/><path d="M66 62 L88 34 L108 62 Z" fill="'+P.land+'"/><path d="M100 62 L126 40 L150 62 Z" fill="#0F2A22"/><rect y="62" width="160" height="28" fill="'+P.water+'"/><path d="M0 68 Q20 66 40 68 T80 68 T120 68 T160 68" stroke="'+P.water2+'" stroke-width="1.4" fill="none" opacity=".7"/><path d="M70 74 h22 l-4 5 h-14 Z" fill="#1A120C"/><rect x="79" y="66" width="2" height="9" fill="#1A120C"/><path d="M81 66 l9 7 h-9 Z" fill="'+P.warm+'"/>'),
+  deck:W('<rect width="160" height="90" fill="#12303A"/><circle cx="42" cy="24" r="14" fill="'+P.sun+'" opacity=".95"/><rect y="46" width="160" height="44" fill="'+P.water+'"/><path d="M0 52 Q25 49 50 52 T100 52 T160 52" stroke="'+P.water2+'" stroke-width="1.5" fill="none" opacity=".65"/><path d="M0 90 L160 90 L160 72 L96 60 L0 78 Z" fill="#241A12"/><path d="M0 84 L160 70" stroke="'+P.sun+'" stroke-width="1" opacity=".5"/><circle cx="128" cy="52" r="3" fill="'+P.lant+'"/><rect x="127" y="42" width="2" height="8" fill="#3A2C1C"/>'),
+  lantern:W('<rect width="160" height="90" fill="#120E1E"/><path d="M0 90 V44 h34 v46 Z" fill="#1D1630"/><path d="M126 90 V38 h34 v52 Z" fill="#1D1630"/><g><circle cx="52" cy="26" r="6" fill="'+P.lant+'"/><circle cx="76" cy="20" r="7" fill="'+P.warm+'"/><circle cx="102" cy="27" r="6" fill="#E86A8A"/><circle cx="64" cy="38" r="4.5" fill="'+P.lant+'"/><circle cx="90" cy="40" r="4.5" fill="'+P.water2+'"/></g><path d="M40 90 Q80 74 120 90" fill="#241B38"/><rect x="70" y="64" width="4" height="16" fill="#0B0716"/><circle cx="72" cy="60" r="5" fill="#F5DCA8" opacity=".9"/>'),
+  pool:W('<rect width="160" height="90" fill="#173A3C"/><circle cx="130" cy="20" r="10" fill="'+P.sun+'"/><rect x="0" y="34" width="160" height="8" fill="#0F2A24"/><rect x="14" y="16" width="30" height="18" fill="#0F2A24"/><rect x="18" y="20" width="6" height="6" fill="'+P.lant+'" opacity=".8"/><rect y="42" width="160" height="48" fill="'+P.water2+'" opacity=".9"/><path d="M0 52 Q20 50 40 52 T80 52 T120 52 T160 52 M0 66 Q20 64 40 66 T80 66 T120 66 T160 66" stroke="#BDF5E8" stroke-width="1.2" fill="none" opacity=".8"/><path d="M112 22 a12 6 0 0 1 24 0" fill="'+P.warm+'"/><path d="M116 22 h16" stroke="#0B3B33" stroke-width="2"/>'),
+  cave:W('<rect width="160" height="90" fill="#04100D"/><path d="M20 8 Q80 -6 140 8 Q158 40 140 76 Q80 96 20 76 Q4 40 20 8" fill="#134A4A"/><circle cx="88" cy="30" r="9" fill="'+P.sun+'" opacity=".9"/><rect x="20" y="60" width="120" height="16" fill="'+P.water+'"/><path d="M70 68 h20 l-3 4 h-14 Z" fill="#170F09"/><path d="M64 70 h6 M92 70 h6" stroke="'+P.sun+'" stroke-width="1.4"/>'),
+  market:W('<rect width="160" height="90" fill="#1A1410"/><path d="M0 26 L40 12 L80 26 Z" fill="'+P.warm+'"/><path d="M80 26 L120 12 L160 26 Z" fill="'+P.water2+'"/><rect x="10" y="40" width="34" height="12" fill="#2C2118"/><rect x="60" y="40" width="34" height="12" fill="#2C2118"/><rect x="112" y="40" width="34" height="12" fill="#2C2118"/><circle cx="18" cy="38" r="3.4" fill="'+P.lant+'"/><circle cx="27" cy="38" r="3.4" fill="'+P.warm+'"/><circle cx="68" cy="38" r="3.4" fill="#7AC46A"/><circle cx="120" cy="38" r="3.4" fill="#E86A8A"/><rect y="52" width="160" height="38" fill="#120D09"/><path d="M38 58 a11 5 0 0 1 22 0" fill="'+P.sun+'"/>'),
+};
+/* ── outputs grid ── */
+const OUTS=[
+  {sc:'karst',t:'Instagram Reels',d:'9:16 cuts from real trip footage, captioned in your voice, music-ready.'},
+  {sc:'lantern',t:'Social posts',d:'Square posts with copy written for your audience, not a template\u2019s.'},
+  {sc:'pool',t:'Trip pages',d:'A landing section per product — hero cut, description, price, inquiry button.'},
+  {sc:'cave',t:'Inquiry replies',d:'Email drafts with a short cut of the exact trip attached. Close faster.'},
+  {sc:'deck',t:'Proposals',d:'Client-ready itineraries where every stop shows real footage of the stop.'},
+  {sc:'market',t:'Your own uploads',d:'Mix your phone footage and photo archive into the same searchable library.'},
+];
+document.getElementById('outgrid').innerHTML=OUTS.map(o=>'<div class="out"><div class="pic">'+SC[o.sc]+'</div><div class="tx"><b>'+o.t+'</b><span>'+o.d+'</span></div></div>').join('');
+/* ── hero demo loop ── */
+const QTEXT='sunset over the karsts from the top deck';
+const DEMO=[{sc:'deck',l:'Top deck, sun low over the water'},{sc:'karst',l:'Karsts at golden hour, sail in frame'},{sc:'lantern',l:'Lanterns coming on after sundown'}];
+const dq=document.getElementById('dq'),ds=document.getElementById('dshots'),dout=document.getElementById('dout'),dphone=document.getElementById('dphone');
+ds.innerHTML=DEMO.map(d=>'<div class="demo-shot"><div>'+SC[d.sc]+'</div><div class="l">'+d.l+'</div></div>').join('');
+const shotEls=ds.querySelectorAll('.demo-shot');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function runDemo(){
+  dq.textContent='';shotEls.forEach(s=>{s.classList.remove('in','pick')});dout.classList.remove('in');
+  if(reduced){dq.textContent=QTEXT;shotEls.forEach(s=>s.classList.add('in','pick'));dphone.innerHTML=SC.deck;dout.classList.add('in');return;}
+  let i=0;
+  const type=setInterval(()=>{
+    dq.textContent=QTEXT.slice(0,++i);
+    if(i>=QTEXT.length){
+      clearInterval(type);
+      shotEls.forEach((s,j)=>setTimeout(()=>s.classList.add('in'),350+j*220));
+      shotEls.forEach((s,j)=>setTimeout(()=>s.classList.add('pick'),1500+j*260));
+      setTimeout(()=>{dphone.innerHTML=SC.deck;dout.classList.add('in');},2600);
+      let f=0;const cyc=setInterval(()=>{f=(f+1)%DEMO.length;dphone.innerHTML=SC[DEMO[f].sc];},1500);
+      setTimeout(()=>{clearInterval(cyc);runDemo();},9500);
+    }
+  },42);
+}
+runDemo();
+</script>
+</body>
+</html>
